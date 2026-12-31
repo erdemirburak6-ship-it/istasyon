@@ -1,0 +1,5 @@
+.env
+data/
+sonuclar/telemetri.jsonl
+__pycache__/
+.venv/
