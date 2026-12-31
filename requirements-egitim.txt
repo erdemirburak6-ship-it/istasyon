@@ -1,0 +1,5 @@
+-r requirements-kenar.txt
+tensorflow-cpu==2.22.1
+keras==3.16.0
+pandas==3.0.5
+matplotlib==3.11.2

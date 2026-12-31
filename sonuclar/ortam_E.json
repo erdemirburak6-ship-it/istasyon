@@ -1,0 +1,7 @@
+{
+  "islemci": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+  "sistem": "Linux-6.8.0-1073-azure-x86_64-with-glibc2.41",
+  "python": "3.13.18",
+  "duzey": "E",
+  "aktif_guc_mW_varsayim": 4000
+}

@@ -1,0 +1,58 @@
+x-kenar: &kenar
+  build: {context: ., dockerfile: Dockerfile.kenar}
+  image: istasyon-kenar
+  volumes: ["./data:/app/data", "./models:/app/models", "./sonuclar:/app/sonuclar"]
+  environment:
+    MQTT_HOST: mqtt
+    MQTT_USER: istasyon
+    MQTT_PASS: ${MQTT_PAROLA:?.env dosyasinda MQTT_PAROLA tanimlayin}
+
+services:
+  mqtt:
+    image: eclipse-mosquitto:2
+    environment: {MQTT_PAROLA: "${MQTT_PAROLA:?}"}
+    command:
+      - sh
+      - -c
+      - |
+        mosquitto_passwd -b -c /tmp/pw istasyon "$$MQTT_PAROLA"
+        chown mosquitto:mosquitto /tmp/pw
+        printf 'listener 1883\nallow_anonymous false\npassword_file /tmp/pw\nset_tcp_nodelay true\n' > /tmp/m.conf
+        exec mosquitto -c /tmp/m.conf
+
+  kenar:                      # sanal Raspberry Pi
+    <<: *kenar
+    command: python src/kenar.py
+    cpus: 1
+    mem_limit: 512m
+    depends_on: [mqtt]
+
+  piston:
+    <<: *kenar
+    command: python src/piston.py
+    depends_on: [mqtt]
+
+  pano:
+    <<: *kenar
+    command: python src/pano.py
+    ports: ["127.0.0.1:8080:8080"]     # yalnız bu bilgisayardan erişilir
+    depends_on: [mqtt]
+
+  konveyor:
+    <<: *kenar
+    profiles: [arac]
+    entrypoint: ["python", "src/konveyor.py"]
+    depends_on: [kenar, piston]
+
+  olcum:                      # düzey E: kısıtlı konteyner
+    <<: *kenar
+    profiles: [arac]
+    entrypoint: ["python", "src/olcum.py"]
+    cpus: 1
+    mem_limit: 512m
+
+  egitim:
+    build: {context: ., dockerfile: Dockerfile.egitim}
+    image: istasyon-egitim
+    profiles: [arac]
+    volumes: ["./data:/app/data", "./models:/app/models", "./sonuclar:/app/sonuclar"]
