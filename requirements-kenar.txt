@@ -1,0 +1,4 @@
+numpy==2.5.3
+pillow>=11,<14
+ai-edge-litert==2.5.0
+paho-mqtt==2.2.0

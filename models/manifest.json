@@ -1,0 +1,32 @@
+{
+  "olusturma": "2026-12-30 20:51",
+  "sentetik_veri": false,
+  "giris_sinirlari": {
+    "parlaklik": [
+      104.04662570953369,
+      193.8190290527344
+    ],
+    "kontrast": [
+      41.44285854339599,
+      82.9579956741333
+    ],
+    "keskinlik": [
+      380.29712466430664,
+      2757.7909218749996
+    ]
+  },
+  "surumler": {
+    "v1": {
+      "dosya": "temel_int8.tflite",
+      "sha256": "ed9bc780f27e1a32d9343b1ff7d02cab456283e98e6557ec17e3fdc0a6580053",
+      "esik": 0.3499999999999999,
+      "ad": "temel_int8"
+    },
+    "v2": {
+      "dosya": "budanmis_int8.tflite",
+      "sha256": "5024b18c3bf9b344962fd21946bdd12501b4c1bb795e7ebdc31b43851abb37a3",
+      "esik": 0.09999999999999999,
+      "ad": "budanmis_int8"
+    }
+  }
+}

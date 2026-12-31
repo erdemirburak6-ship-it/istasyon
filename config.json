@@ -1,0 +1,11 @@
+{
+  "tohum": 42,
+  "goruntu_boyutu": 96,
+  "benzerlik_esigi": 2.0,
+  "egitim_turu": 30,
+  "budama_orani": 0.4,
+  "maliyet": {"kusurlu_gecti": 10.0, "saglam_atildi": 1.0},
+  "bant": {"mesafe_m": 0.30, "hiz_m_s": 0.20, "varis_hizi_parca_s": 2.0},
+  "belirsizlik_payi": 0.5,
+  "aktif_guc_mW": {"rpi4_sinifi": 4000}
+}

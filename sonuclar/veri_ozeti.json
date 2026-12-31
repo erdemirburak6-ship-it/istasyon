@@ -1,0 +1,21 @@
+{
+  "kaynak": "data\\casting_512x512\\casting_512x512",
+  "sentetik": false,
+  "toplam": 1300,
+  "grup_sayisi": 1287,
+  "en_buyuk_grup": 3,
+  "bolme": {
+    "egit": {
+      "ok": 363,
+      "kusurlu": 546
+    },
+    "dogr": {
+      "ok": 78,
+      "kusurlu": 118
+    },
+    "test": {
+      "ok": 78,
+      "kusurlu": 117
+    }
+  }
+}
