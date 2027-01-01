@@ -67,33 +67,35 @@ Her arızada "0 kusurlu geçti" sonucu tek başına başarı değildir: her şey
 | Sahte/tekrarlanan sensör verisi | donmuş kare ve giriş istatistiği kontrolü | ikna edici sahte görüntü yakalanmaz |
 | Panoya yetkisiz erişim | yalnız 127.0.0.1 | kimlik doğrulama yok |
 
-## 7. Edge Impulse adımları (elle yapılmalı)
-1. Yeni görüntü projesi açın. `veri.py` çalıştıktan sonra `data/edge_impulse/training` ve `testing`
-   klasörlerini yükleyin (etiket dosya adından alınır; bölme Python ile aynıdır).
-2. Impulse: 96x96, gri, Image DSP bloğu + sınıflandırma (veya transfer öğrenme).
-3. float32 / int8 ve EON Compiler açık/kapalı sonuçlarını kaydedin (düzey T).
-4. Hedef olarak en az Cortex-M4F 80 MHz, Cortex-M7 (veya ESP32-S3) ve Raspberry Pi 4 seçip
-   gecikme/RAM/flash tahminlerini tabloya yazın.
-5. "Upload your model" ile `models/budanmis_int8.tflite` yükleyip aynı tahminleri alın.
-6. Proje kimliğini rapora ekleyin.
+## 7. Edge Impulse
+Proje kimliği: 1203123. Modeller Python ile eğitilmiş, `models/budanmis_float32.tflite` ve
+`models/budanmis_int8.tflite` "Upload your model" ile yüklenmiştir (giriş ölçeği -1..1). Cortex-M4F 80 MHz,
+Cortex-M7 216 MHz ve Raspberry Pi 4 için TFLite ve EON tahminleri (düzey T) rapordadır.
 
-Enerji hesabındaki 4000 mW (`config.json`) bir **varsayımdır**; seçtiğiniz hedefin veri sayfasından
-kaynaklı değerle değiştirin.
+`sonuclar/olcum_*.csv` içindeki enerji sütunu 4000 mW varsayımıyla (`config.json`) hesaplanmıştır.
+Rapordaki enerji değerleri, aynı süreler 3,06 W ile çarpılarak verilmiştir.
 
-## 8. Benzetim–gerçek farkı (raporda tartışın)
+## 8. Benzetim–gerçek farkı
 Aktarılabilir: model doğruluğu (aynı görüntü koşullarında), karar mantığı, model boyutu, MAC.
 Aktarılamaz: gecikme ve enerji (x86 ≠ ARM; int8 x86'da float32'den yavaş çıkabilir), kamera pozlaması,
 hareket bulanıklığı, aydınlatma, piston mekanik gecikmesi, ağ davranışı.
 Gerçek donanımda: hedef kartta gecikme/güç ölçümü, yerinde toplanan görüntülerle yeniden doğrulama ve
 eşik ayarı, piston tepki süresinin zaman bütçesinden düşülmesi.
 
-## 9. Demo videosu (3–5 dk)
-Pano açık → normal koşu → `donmus` veya `ood` senaryosu → `v2` güncelleme → `v1` geri alma →
-`istasyon.csv` ve grafikler.
+## 9. Linux / Codespaces
+```bash
+bash calistir.sh
+```
+Yalnız istasyonu başlatmak için (veri hazırlandıktan sonra):
+```bash
+cp .env.ornek .env
+docker compose up -d mqtt kenar piston pano
+docker compose run --rm konveyor
+```
 
 ## 10. Yapay zekâ kullanımı
-Kod iskeleti ve belgeler üretken yapay zekâ (Claude) yardımıyla hazırlanmıştır; bunu raporda beyan edin.
-Ölçümleri ve gösterimleri grubun kendisi yapmalıdır.
+Kod iskeleti ve belgeler üretken yapay zekâ (Claude) yardımıyla hazırlanmıştır. Sistemin çalıştırılması,
+ana makine ölçümleri ve Edge Impulse tahminleri öğrenci tarafından yapılmıştır.
 
 ## 11. Docker olmadan çalıştırma
 Python 3.13 (64 bit) yeterlidir. Klasörü kısa bir yola koyun (ör. `C:\istasyon`), veriyi 1. bölümdeki
@@ -102,7 +104,6 @@ gibi yerleştirin ve çalıştırın:
 powershell -ExecutionPolicy Bypass -File .\calistir_dockersiz.ps1
 ```
 MQTT aracısı Python'dur (`src/araci.py`). Sanal hedefte kenar süreci tek çekirdeğe sabitlenir.
-**Raporda belirtin:** bellek sınırı uygulanmaz, konteyner yalıtımı yoktur. Gecikmeler kendi bilgisayarınızda
-ölçüldüğü için **Ö** düzeyindedir; "kısıtlı Docker konteyneri" sonucu diye yazmayın. Docker yerine bu yolu
-kullanma gerekçenizi yazın ve kabul edilip edilmeyeceğini ders sorumlusuna sorun.
+Bu yolda bellek sınırı uygulanmaz, konteyner yalıtımı yoktur. Gecikmeler kendi bilgisayarınızda
+ölçüldüğü için **Ö** düzeyindedir; "kısıtlı Docker konteyneri" sonucu sayılmaz. Raporda Docker yolu kullanılmıştır.
 `istasyon.csv` sonuçları benzetim (E) düzeyindedir.

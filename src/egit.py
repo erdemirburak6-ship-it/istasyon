@@ -172,7 +172,7 @@ def main():
                 p = np.array([lr.olasilik(normalize(x)) for x in Xk])
                 satirlar.append({"model": ad, "kume": kume, "esik": round(esik, 2), **olcutler(p, yt, esik),
                                  "parametre": m.count_params(), "MAC": macs(m),
-                                 "boyut_kB": round(yol.stat().st_size / 1024, 1), "duzey": "Ö",
+                                 "boyut_kB": round(yol.stat().st_size / 1024, 1), "duzey": "E",
                                  "sentetik_veri": bool(v["sentetik"])})
             bilgiler[ad] = {"dosya": yol.name, "sha256": sha256(yol), "esik": esik}
 
